@@ -1,0 +1,16 @@
+# Dependensi Python Portal SINTESA (hasil merge V1 OCR + V3 Telebulk)
+# Teruji dengan Python 3.11/3.12 64-bit. Batas atas mencegah instalasi
+# bersih di masa depan menarik versi mayor yang belum teruji.
+# Layanan Telegram (api_python.py / login.py, port 8001)
+fastapi>=0.110,<1.0
+uvicorn>=0.29,<1.0
+python-multipart>=0.0.9,<1.0
+telethon>=1.36,<2.0
+python-dotenv>=1.0,<2.0
+# Layanan OCR (ocr_service.py, port 8002)
+# Selain paket ini, butuh biner Tesseract OCR + data bahasa "ind" terpasang di OS.
+opencv-python-headless>=4.9,<5.0
+numpy>=1.26,<3.0
+pytesseract>=0.3.13,<1.0
+pypdfium2>=4.30,<6.0
+Pillow>=10.0,<13.0

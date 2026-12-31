@@ -1,0 +1,34 @@
+# Portal SINTESA — Blueprint Render (satu web service gratis).
+# Cara pakai: push folder ini ke GitHub, lalu di Render pilih
+# New > Blueprint dan arahkan ke repo tersebut. Nilai rahasia diminta
+# saat setup / diisi di dashboard, tidak disimpan di file ini.
+services:
+  - type: web
+    name: bot-telebulk-sintesa
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      # Isi dari https://my.telegram.org (API development tools).
+      - key: TELEGRAM_API_ID
+        sync: false
+      - key: TELEGRAM_API_HASH
+        sync: false
+      # Token bersama dengan .env Laravel di InfinityFree. Buat nilai
+      # acak panjang, pasang nilai yang sama persis di kedua sisi.
+      - key: SERVICE_TOKEN
+        sync: false
+      # Sesi Telegram awet di filesystem ephemeral Render. Kosongkan dulu
+      # bila belum punya; setelah login OTP pertama, ambil string-nya
+      # (lihat README) dan pasang di sini. Anggap seperti password.
+      - key: TELEGRAM_SESSION_STRING
+        sync: false
+      - key: TELEGRAM_USE_STRING_SESSION
+        value: "1"
+      - key: OCR_WORKERS
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
